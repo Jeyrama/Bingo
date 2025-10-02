@@ -52,3 +52,17 @@ numbers: ['N32', 'N45', 'B7', 'O75', 'N33', 'N41, 'I18', 'N44']
 
 
 // Solution
+
+function bingo(card, numbers) {
+  let draw = [0]; numbers.forEach(number => draw.push(parseInt(number.slice(1))||0));// eliminate letters in drawn numbers and taransform free space into zero
+    let horizontal = card.slice(1); // eliminate first row of letters
+    let vertical = horizontal[0].map((_, c) => horizontal.map(r => r[c])); // add horizontal arrays by concatenanting its transpose
+    let diagonal1 = [horizontal.map((row,index) => row[index])]; // extract diagonal from horizontal arrays
+    let diagonal2 = [horizontal.map((row,index) => row[horizontal.length-1-index])]; // extract diagonal from horizontal arrays
+    let hand = [].concat(horizontal, vertical, diagonal1, diagonal2); // concatenates in one large array for testing wining match
+    hand = hand.map(row => row.map(number => number == "FREE SPACE" ? 0 : number)); // taransform free space into zero
+  
+    let result = hand.map(row => row.every(tile => draw.indexOf(tile) > -1)).reduce((result, test) => result || test, false);
+  
+    return result;
+  }
