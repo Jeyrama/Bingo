@@ -68,3 +68,12 @@ function bingo(card, numbers) {
   }
 
 // or
+
+const bingo = (s, n) =>
+      s.slice(1)
+       .concat(s.slice(1).map((_,i)=> s.map((_,j)=> s[j][i])))
+       .concat([s[0].map((_,i)=> s[i+1][i])])
+       .concat([s[0].map((_,i)=> s[i+1][ s[0].length-i-1])])
+       .map(r=> r.filter(Number))
+       .some(e=> e.length <= n.length && 
+                 e.every(x=> n.map(m=> +m.slice(1)).includes( x )) );
