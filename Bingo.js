@@ -49,3 +49,6 @@ Examples:
 numbers: ['N32', 'N45', 'B7', 'O75', 'N33', 'N41, 'I18', 'N44']
 // return true - you have bingo at ['N32', 'N44', 'FREE', 'N45', 'N33']
 */
+
+
+// Solution
