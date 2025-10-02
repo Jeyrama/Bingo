@@ -66,3 +66,5 @@ function bingo(card, numbers) {
   
     return result;
   }
+
+// or
